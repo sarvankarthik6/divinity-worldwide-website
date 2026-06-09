@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Divinity Worldwide Pvt Ltd</title>
+  <style>
+    :root {
+      --navy: #071b33;
+      --navy-soft: #102d4f;
+      --gold: #b88a44;
+      --gold-soft: #f5ead8;
+      --cream: #fbf7ef;
+      --text: #1d2633;
+      --muted: #6f7782;
+      --white: #ffffff;
+      --line: rgba(7, 27, 51, 0.12);
+      --shadow: 0 24px 80px rgba(7, 27, 51, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container { width: min(1180px, 92%); margin: auto; }
+
+    header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      background: rgba(251, 247, 239, 0.82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--navy);
+      font-size: 22px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #fff4d9, var(--gold) 45%, #7b5728 100%);
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      font-size: 18px;
+      font-weight: 900;
+      box-shadow: 0 10px 26px rgba(184, 138, 68, 0.35);
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-cta, .btn-primary, .btn-secondary {
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-weight: 700;
+      transition: all .25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .nav-cta, .btn-primary {
+      background: var(--navy);
+      color: var(--white);
+      box-shadow: 0 14px 30px rgba(7, 27, 51, 0.18);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,.4);
+      color: var(--white);
+      background: rgba(255,255,255,.08);
+    }
+
+    .nav-cta:hover, .btn-primary:hover, .btn-secondary:hover {
+      transform: translateY(-3px);
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 150px 0 70px;
+      position: relative;
+      background:
+        linear-gradient(120deg, rgba(7,27,51,.92), rgba(16,45,79,.76)),
+        url('https://images.unsplash.com/photo-1598091383021-15ddea10925d?q=80&w=1800&auto=format&fit=crop') center/cover;
+      color: white;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 160px;
+      background: linear-gradient(to bottom, transparent, var(--cream));
+    }
+
+    .eyebrow {
+      color: var(--gold-soft);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      max-width: 900px;
+      font-size: clamp(48px, 8vw, 104px);
+      line-height: .95;
+      letter-spacing: -0.075em;
+      margin-bottom: 28px;
+    }
+
+    .hero p {
+      max-width: 660px;
+      font-size: clamp(18px, 2vw, 23px);
+      color: rgba(255,255,255,.82);
+      margin-bottom: 34px;
+    }
+
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    section { padding: 96px 0; }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 46px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(34px, 5vw, 62px);
+      line-height: 1;
+      letter-spacing: -0.06em;
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+
+    .section-head p { color: var(--muted); font-size: 18px; }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .impact-card {
+      padding: 34px;
+      border-right: 1px solid var(--line);
+    }
+
+    .impact-card:last-child { border-right: none; }
+
+    .impact-card strong {
+      display: block;
+      color: var(--navy);
+      font-size: 44px;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .impact-card span { color: var(--muted); font-weight: 600; }
+
+    .initiatives {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .initiative-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .initiative-card {
+      min-height: 280px;
+      padding: 30px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, #ffffff, #fbf7ef);
+      border: 1px solid var(--line);
+      transition: all .3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .initiative-card::before {
+      content: "";
+      position: absolute;
+      right: -50px;
+      top: -50px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(184, 138, 68, .12);
+      transition: all .3s ease;
+    }
+
+    .initiative-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+    }
+
+    .initiative-card:hover::before { transform: scale(1.4); }
+
+    .tag {
+      display: inline-flex;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #80602d;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 24px;
+    }
+
+    .initiative-card h3 {
+      color: var(--navy);
+      font-size: 25px;
+      letter-spacing: -0.04em;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .initiative-card p {
+      color: var(--muted);
+      position: relative;
+    }
+
+    .vision-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 54px;
+      align-items: center;
+    }
+
+    .vision-image {
+      min-height: 520px;
+      border-radius: 34px;
+      background: url('https://images.unsplash.com/photo-1603297087884-47fdf64921a1?q=80&w=1200&auto=format&fit=crop') center/cover;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vision-image::after {
+      content: "Sacred systems. Modern execution.";
+      position: absolute;
+      left: 28px;
+      bottom: 28px;
+      right: 28px;
+      padding: 24px;
+      border-radius: 22px;
+      color: white;
+      background: rgba(7,27,51,.75);
+      backdrop-filter: blur(16px);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .leadership {
+      background: var(--navy);
+      color: white;
+    }
+
+    .leadership .section-head h2 { color: white; }
+    .leadership .section-head p { color: rgba(255,255,255,.7); }
+
+    .leader-card {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 34px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .leader-photo {
+      width: 220px;
+      height: 220px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, var(--gold), #fff0cf);
+      display: grid;
+      place-items: center;
+      color: var(--navy);
+      font-size: 54px;
+      font-weight: 900;
+    }
+
+    .leader-card h3 { font-size: 34px; letter-spacing: -0.05em; }
+    .leader-card p { color: rgba(255,255,255,.76); margin-top: 12px; }
+
+    .cta-box {
+      text-align: center;
+      background: linear-gradient(135deg, var(--navy), var(--navy-soft));
+      color: white;
+      padding: 76px 30px;
+      border-radius: 36px;
+      box-shadow: var(--shadow);
+    }
+
+    .cta-box h2 {
+      font-size: clamp(36px, 6vw, 72px);
+      line-height: 1;
+      letter-spacing: -0.06em;
+      margin-bottom: 18px;
+    }
+
+    .cta-box p {
+      max-width: 650px;
+      margin: 0 auto 28px;
+      color: rgba(255,255,255,.76);
+      font-size: 18px;
+    }
+
+    footer {
+      padding: 38px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(26px);
+      animation: fadeUp .9s ease forwards;
+    }
+
+    .delay-1 { animation-delay: .15s; }
+    .delay-2 { animation-delay: .3s; }
+    .delay-3 { animation-delay: .45s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      nav ul { display: none; }
+      .impact-grid, .initiative-grid, .vision-block, .leader-card { grid-template-columns: 1fr; }
+      .impact-card { border-right: none; border-bottom: 1px solid var(--line); }
+      .impact-card:last-child { border-bottom: none; }
+      .leader-photo { width: 100%; }
+      section { padding: 72px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-mark">D</span>
+        Divinity Worldwide
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#initiatives">Initiatives</a></li>
+          <li><a href="#leadership">Leadership</a></li>
+          <li><a href="#contact" class="nav-cta">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow fade-up">Divinity Worldwide Pvt Ltd</div>
+        <h1 class="fade-up delay-1">Building institutions for India’s sacred future.</h1>
+        <p class="fade-up delay-2">An ecosystem-building company working across temples, faith technology, spiritual infrastructure, cultural events, devotional commerce, and knowledge preservation.</p>
+        <div class="hero-actions fade-up delay-3">
+          <a href="#initiatives" class="btn-primary">Explore Initiatives →</a>
+          <a href="#contact" class="btn-secondary">Partner With Us</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Our Purpose</div>
+          <h2>One purpose. Multiple initiatives. One sacred ecosystem.</h2>
+          <p>Divinity Worldwide brings together platforms and initiatives that serve temples, devotees, institutions, brands, and cultural stakeholders. Our work is designed to strengthen India’s sacred economy with structure, technology, trust, and collaboration.</p>
+        </div>
+        <div class="impact-grid">
+          <div class="impact-card"><strong>10,000+</strong><span>Temples envisioned</span></div>
+          <div class="impact-card"><strong>50+</strong><span>Countries connected</span></div>
+          <div class="impact-card"><strong>1</strong><span>Global temple ecosystem</span></div>
+          <div class="impact-card"><strong>360°</strong><span>Faith infrastructure focus</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="initiatives" class="initiatives">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Our Initiatives</div>
+          <h2>Platforms built for faith, culture, and impact.</h2>
+          <p>Each initiative addresses a specific need in the larger spiritual and temple ecosystem.</p>
+        </div>
+        <div class="initiative-grid">
+          <article class="initiative-card">
+            <span class="tag">Flagship</span>
+            <h3>Temple Connect</h3>
+            <p>A dedicated platform for temple information, temple engagement, and devotee connectivity.</p>
+          </article>
+          <article class="initiative-card">
+            <span class="tag">Global Platform</span>
+            <h3>ITCX</h3>
+            <p>International Temples Convention & Expo, a global platform for temple management, innovation, infrastructure, and collaboration.</p>
+          </article>
+          <article class="initiative-card">
+            <span class="tag">Mission</span>
+            <h3>Smart Temples Mission</h3>
+            <p>A movement focused on pilgrim convenience, safety, hygiene, technology, sustainability, and temple modernization.</p>
+          </article>
+          <article class="initiative-card">
+            <span class="tag">Commerce</span>
+            <h3>The Indian Puja Company</h3>
+            <p>Curated devotional products and puja essentials for modern Indian homes, gifting, and daily rituals.</p>
+          </article>
+          <article class="initiative-card">
+            <span class="tag">Knowledge</span>
+            <h3>Vedic Bhavan</h3>
+            <p>An initiative dedicated to Vedic learning, rituals, spiritual services, and knowledge preservation.</p>
+          </article>
+          <article class="initiative-card">
+            <span class="tag">Registry</span>
+            <h3>Global Temples Registry</h3>
+            <p>A structured effort to document, organize, and represent temple information across India and the world.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container vision-block">
+        <div class="vision-image"></div>
+        <div class="section-head" style="margin-bottom:0;">
+          <div class="eyebrow">Vision</div>
+          <h2>Preserving tradition. Building tomorrow.</h2>
+          <p>India’s sacred institutions are not just places of worship. They are centers of culture, economy, community, education, service, and identity. Divinity Worldwide exists to help this ecosystem become more organized, accessible, sustainable, and future-ready.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="leadership" class="leadership">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Leadership</div>
+          <h2>Led by vision. Built through collaboration.</h2>
+          <p>Our leadership works with temples, trustees, spiritual leaders, institutions, governments, brands, and ecosystem partners.</p>
+        </div>
+        <div class="leader-card">
+          <div class="leader-photo">GVK</div>
+          <div>
+            <h3>Giresh Vasudev Kulkarni</h3>
+            <p>Founder, Divinity Worldwide Pvt Ltd</p>
+            <p>A visionary working toward strengthening temple ecosystems, spiritual infrastructure, cultural collaboration, and faith-led innovation across India and the world.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Build with us.</h2>
+          <p>Whether you are a temple, government body, corporate partner, sponsor, vendor, media organization, or cultural institution, Divinity Worldwide invites you to collaborate in shaping the future of sacred infrastructure.</p>
+          <a href="mailto:contact@divinityworldwide.com" class="btn-primary" style="background:var(--gold);">Contact Us →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-flex">
+      <div>© 2026 Divinity Worldwide Pvt Ltd. All rights reserved.</div>
+      <div>Temples · Culture · FaithTech · Sacred Infrastructure</div>
+    </div>
+  </footer>
+</body>
+</html>
